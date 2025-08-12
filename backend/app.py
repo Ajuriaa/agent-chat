@@ -48,4 +48,5 @@ async def send_message(request: MessageRequest):
     with open(log_file, "a") as f:
         json.dump(log_entry, f)
         f.write("\n")
+        f.flush()
     return {"status": "Message logged successfully!"}
