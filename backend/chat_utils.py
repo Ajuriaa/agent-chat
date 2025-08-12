@@ -14,6 +14,5 @@ def log_message(agent, message, status="info"):
         f.write("\n")
         f.flush()
 
-# Ejemplo de cómo usar la función
-log_message("Programmer", "Feature X is finished, asking the supervisor to check it.")
-log_message("Supervisor", "Approved, requiring commiting permission.")
+# Use this function to log messages from agents
+# Example: log_message("Programmer", "Task completed successfully")

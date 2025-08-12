@@ -58,14 +58,7 @@ function Chat() {
     }
   };
 
-  const [messages, setMessages] = useState<Message[]>([
-    { 
-      text: "Welcome to the agent chat! The Programmer and Supervisor are ready to help.", 
-      sender: "agent", 
-      agent: "Supervisor",
-      timestamp: new Date() 
-    }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [query, setQuery] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -118,29 +111,12 @@ function Chat() {
         message: query,
       });
 
-      // Simulate typing delay
-      setTimeout(() => {
-        const agentMessage: Message = { 
-          text: "Message received and processing.", 
-          sender: "agent",
-          agent: "Programmer",
-          timestamp: new Date() 
-        };
-        setMessages(prevMessages => [...prevMessages, agentMessage]);
-        setIsTyping(false);
-      }, 1000);
+      // Message sent successfully - agents will respond via their own system
+      setIsTyping(false);
     } catch (error) {
-      // Fallback response when backend is not available
-      setTimeout(() => {
-        const agentMessage: Message = { 
-          text: "I received your message! (Backend not connected)", 
-          sender: "agent",
-          agent: "Supervisor",
-          timestamp: new Date() 
-        };
-        setMessages(prevMessages => [...prevMessages, agentMessage]);
-        setIsTyping(false);
-      }, 1000);
+      // Backend not available - agents cannot receive messages
+      setIsTyping(false);
+      console.log("Backend not connected - agents will not receive message");
     }
   };
 
@@ -174,7 +150,7 @@ function Chat() {
               <h1 className="text-lg font-semibold text-gray-900 dark:text-white">Agent Chat</h1>
               <div className="flex items-center space-x-2 text-sm">
                 <span className="text-green-500">●</span>
-                <span className="text-gray-500 dark:text-gray-400">Programmer & Supervisor online</span>
+                <span className="text-gray-500 dark:text-gray-400">AI Agents Ready</span>
               </div>
             </div>
           </div>
