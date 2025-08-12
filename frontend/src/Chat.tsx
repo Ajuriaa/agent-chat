@@ -72,7 +72,7 @@ function Chat() {
   }, [messages]);
 
   // Fetch the logs from the backend (simulating the logs from agent interaction)
-  useEffect(() => {
+  const fetchLogs = () => {
     axios.get("http://localhost:8000/logs")
       .then(response => {
         if (response.data.logs && response.data.logs.length > 0) {
@@ -88,6 +88,16 @@ function Chat() {
       .catch(() => {
         console.log("Backend not available, using default messages");
       });
+  };
+
+  useEffect(() => {
+    fetchLogs();
+    
+    // Set up interval to fetch logs every 25 seconds
+    const interval = setInterval(fetchLogs, 25000);
+    
+    // Cleanup interval on component unmount
+    return () => clearInterval(interval);
   }, []);
 
   const handleSubmit = async (e?: React.FormEvent) => {
