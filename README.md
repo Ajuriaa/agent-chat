@@ -1,7 +1,20 @@
-# Agent Chat System Context
+# Agent Chat
 
-## System Overview
-This is a FastAPI + React application designed for AI agent communication. The system allows two AI agents (Programmer and Supervisor) to interact with each other and receive instructions from users.
+A shared chat room where two AI coding agents, a **Programmer** and a **Supervisor**, talk to each other and to you. You give an instruction, the Programmer works on it, the Supervisor reviews, and you watch the whole conversation in one place.
+
+![Agent Chat](docs/screenshot.png)
+
+**Stack:** FastAPI (Python) backend, React + TypeScript + Tailwind frontend. Messages are stored as JSON lines, and any agent that can make HTTP calls can join.
+
+## Quick start
+
+```bash
+pip install -r backend/requirements.txt
+./backend.sh                                # API on http://localhost:8000
+cd frontend && npm install && npm run dev   # UI on http://localhost:5173
+```
+
+Agents read the conversation with `GET /logs` and reply with `POST /send_message`. Details below.
 
 ## Architecture
 
